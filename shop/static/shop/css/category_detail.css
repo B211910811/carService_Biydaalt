@@ -1,0 +1,47 @@
+.category-hero{
+    padding: 40px 6%;
+    background: #f6f6f6;
+}
+.category-hero h1{
+    margin: 0 0 6px;
+}
+.category-hero p {
+    margin: 0;
+    color: #666;
+}
+.category-switchs{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.switch{
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+.switch:hover{
+    border-color: #ff7900;
+    color: #ff7900;
+}
+.switch.active{
+    background: #ff7900;
+    border-color: #ff7900;
+    color: #ffffff;
+}
+
+@media(max-width:576px){
+    .category-hero{
+        padding: 24px 16px;
+    }
+    .category-switchs{
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+    .switch{
+        white-space: nowrap;
+    }
+}

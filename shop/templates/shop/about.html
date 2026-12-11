@@ -1,0 +1,26 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %} Бидний тухай {% endblock %}
+{% block content %}
+
+<section class="about-page">
+    <div class="about-page-head">
+        <h1>Бидний тухай</h1>
+        <p>Online shopping is a form of electronic commerce which allows consumers to</p>
+    </div>
+    <div class="about-page-main">
+        <div class="about-image"><img src="{% static 'shop/images/carParts.jpg' %}" alt="carParts"></div>
+        <div>
+            <h2>Хэрэглэгч илүү түргэн шуурхай хүссэн бараагаа сонгох боломжтой</h2>
+            <p>Манай дэлгүүр нь тухайн барааны нэрийг мэдэхгүй, тухайн барааг олохгүй, цагаа хэмнэхийг хүссэн хүн бүрт нээлттэй. </p>
+            <div class="box-about">
+                <img src="{% static 'shop/images/toyato.jpg' %}" alt="">
+                <img src="{% static 'shop/images/lexus.jpg' %}" alt="">
+                <img src="{% static 'shop/images/nissan.jpg' %}" alt="">
+                <img src="{% static 'shop/images/bmw.jpg' %}" alt="">
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

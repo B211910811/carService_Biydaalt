@@ -1,0 +1,100 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block content%}
+<section class="pd-page">
+    <nav class="pd-breadcrumb">
+        <a href="{% url 'home' %}">Нүүр</a>
+        <span>/</span>
+        <a href="{% url 'category_detail' product.category.id %}"> {{product.category.name}} </a>
+        <span>/</span>
+        <span> {{product.name}} </span>
+    </nav>
+    <div class="pd-grid">
+        <div class="pd-image">
+            {% if product.image %}
+            <img src="{{product.image.url}}" alt="{{product.name}}">
+            {% else %}
+            <span>Zurag bhgu bna</span>
+            {% endif %}
+        </div>
+        <div class="pd-info">
+            <span class="pd-category">{{product.category.name}}</span>
+            <h1 class="pd-title">{{product.name}}</h1>
+            <div class="pd-price">{{product.price|floatformat:0}}₮</div>
+            <div class="pd-decription">{{ product.description|linebreaks }}</div>
+
+            <div class="pd-block">
+                <h3>Машины бренд</h3>
+                <div class="pd-brands" id="pdBrands">
+                    <button type="button" class="pd-brand" data-brand="toyota">
+                        <img src="{% static 'shop/images/toyato.jpg' %}" alt="Toyota">
+                        <span>Toyota</span>
+                    </button>
+                    <button type="button" class="pd-brand" data-brand="lexus">
+                        <img src="{% static 'shop/images/lexus.jpg' %}" alt="Lexus">
+                        <span>Lexus</span>
+                    </button>
+                    <button type="button" class="pd-brand" data-brand="nissan">
+                        <img src="{% static 'shop/images/nissan.jpg' %}" alt="Nissan">
+                        <span>Nissan</span>
+                    </button>
+                    <button type="button" class="pd-brand" data-brand="bmw">
+                        <img src="{% static 'shop/images/bmw.jpg' %}" alt="Bmw">
+                        <span>Bmw</span>
+                    </button>
+                </div>
+            </div>
+            <div class="pd-block">
+                <h3>Машины модель</h3>
+                <div class="pd-models" id="pdModels">
+                    <p class="pd-hint">Эхлээд машины брендээ сонгоно уу</p>
+                </div>
+                <p class="pd-selected" id="pdSelected"></p>
+            </div>
+
+            <form action="{% url 'add_to_cart' product.id %}" method="post" class="pd-buy">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{request.get_full_path}}">
+                <input type="hidden" name="quantity" id="pdQtyInput" value="1">
+
+                <div class="pd-qty">
+                    <button type="button" data-qty="-1" aria-label="Хасах">-</button>
+                    <span id="pdQty">1</span>
+                    <button type="button" data-qty="1" aria-label="Нэмэх">+</button>
+                </div>
+                <button type="submit" class="pd-add">
+                    <i data-lucide="shopping-cart"></i> Сагсанд нэмэх
+                </button>
+            
+                <button type="submit" form="pdWishForm"
+                        class="pd-wish {% if in_wishlist %}active{% endif %}"
+                        aria-label="Дуртай бараанд нэмэх">
+                    <i data-lucide="heart"></i>
+                </button>
+            </form>
+            <form id="pdWishForm" method="post" action="{% url 'toggle_wishlist' product.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            </form>
+        </div>
+    </div>
+    <aside class="pd-seller">
+        <div class="pd-seller-main">
+            <h3>Shop Name</h3>
+            <span class="pd-verified"><i data-lucide="badge-check"></i> Verified Store</span>
+            <span class="pd-rating">⭐ 4.8 <small>(110 reviews)</small></span>
+        </div>
+        <ul class="pd-seller-info">
+            <li><i data-lucide="map-pin"></i> Ulaanbaatar, Mongolia</li>
+            <li><i data-lucide="phone"></i> +976 9867-8734</li>
+            <li><i data-lucide="clock"></i> 09:00 - 19:00</li>
+            <li><i data-lucide="package"></i> 500+ бараа</li>
+        </ul>
+        <div class="pd-seller-actions">
+            <button type="button" class="pd-btn-outline">Дэлгүүр үзэх →</button>
+            <button type="button" class="pd-btn-solid">Худалдагчтай холбогдох</button>
+        </div>
+    </aside>
+    
+</section>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block content %}
+<section class="search-hero">
+    <div class="search-hero-content">
+        <h1>Search Results</h1>
+        <p>Тээврийн хэрэгсэлдээ тохирох эд ангиудыг олоорой</p>
+        <form class="results-search" action="{% url 'search_result' %}" method="get">
+            <i data-lucide="search"></i>
+            <input
+                type="text"
+                name="q"
+                value="{{ query }}"
+                placeholder="Search car parts..."
+            >
+            <button type="submit">Search</button>
+        </form>
+    </div>
+</section>
+<section class="search-results-section">
+    <div class="results-heading">
+        <h2>
+            Таны хайсан бараа: 
+            <span>"{{ query|default:'All products' }}"</span>
+        </h2>
+        <p>8 сэлбэг</p>
+    </div>
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <a href="{% url 'product_detail' product.id %}" class="product-image">
+                {% if product.image %}
+                <img src="{{product.image.url}}" alt="{{product.name}}">
+                {% else %}
+                <span>Зураг байхгүй байна</span>
+                {% endif %}
+            </a>
+            <div class="product-info">
+                <span class="product-category"> {{product.category.name}} </span>
+                <h3><a href="{% url 'product_detail' product.id %}" class="product-link">{{product.name}}</a></h3>
+                <div class="product-bottom">
+                    <strong>{{product.price|floatformat:0}}₮</strong>
+                    <form method="post" action="{% url 'add_to_cart' product.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <button type="submit" aria-label="Add {{ product.name }} to cart">
+                            <i data-lucide="shopping-cart"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>Таны хайсан бүтээгдэхүүн олдсонгүй</p>
+        {% endfor %}
+    </div>
+    <div class="results-pagination">
+        {% if page_obj.has_previous %}
+        <a href="?q={{query|urlencode}}&page={{page_obj.previous_page_number}}"><i data-lucide="chevron-left"></i></a>
+        {% endif %}
+        {% for num in page_obj.paginator.page_range %}
+        <a href="?q={{query|urlencode}}&page={{num}}" class="{% if page_obj.number == num %}active{% endif %}">{{num}}</a>
+        {% endfor %}
+        {% if page_obj.has_next %}
+        <a href="?q={{query|urlencode}}&page={{page_obj.next_page_number}}"><i data-lucide="chevron-right"></i></a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

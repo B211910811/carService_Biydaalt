@@ -1,0 +1,34 @@
+{% extends 'shop/base.html' %}
+{% block title %}Миний хуудас{% endblock %}
+
+{% block content %}
+<section class="profile-page">
+    <aside class="profile-card">
+        <div class="profile-avatar">{{ profile_user.username|slice:":1"|upper }}</div>
+        <h2>{{ profile_user.username }}</h2>
+        <p>{{ profile_user.email }}</p>
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Гарах</button>
+        </form>
+    </aside>
+
+    <div class="profile-content">
+
+        <h1>Тавтай морил <span>{{ profile_user.username }}</span></h1>
+
+        <div class="profile-tiles">
+            <a class="profile-tile" href="{% url 'shopping' %}?tab=cart">
+                <i data-lucide="shopping-cart"></i><h3>Миний сагс</h3>
+            </a>
+            <a class="profile-tile" href="{% url 'shopping' %}?tab=wishlist">
+                <i data-lucide="heart"></i><h3>Дуртай бараа</h3>
+            </a>
+            <a class="profile-tile" href="#"><i data-lucide="package"></i><h3>Миний захиалга</h3></a>
+            <a class="profile-tile" href="#"><i data-lucide="settings"></i><h3>Тохиргоо</h3></a>
+        </div>
+
+        <p class="profile-meta">Бүртгүүлсэн: {{ profile_user.date_joined|date:"Y-m-d" }}</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'shop/base.html' %}
+{% block title %}Нэвтрэх{% endblock %}
+
+{% block content %}
+<section class="account">
+    <div class="account-container">
+        <form class="account-information" method="post" novalidate>
+            {% csrf_token %}
+            <h1>Sign-In</h1>
+
+            <div>
+                <h3>Username:</h3>
+                <input type="text" name="username" placeholder="Username ..."
+                       value="{{ form.username.value|default:'' }}" autocomplete="username" required autofocus>
+            </div>
+            <div>
+                <h3>Password:</h3>
+                <input type="password" name="password" placeholder="Password ..."
+                       autocomplete="current-password" required>
+            </div>
+
+            <input type="hidden" name="next" value="{{ next }}">
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="account-register">
+            <a href="#">Forget Password</a>
+            <a href="{% url 'register' %}">Sign-Up</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

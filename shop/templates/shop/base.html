@@ -1,0 +1,123 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Car Service{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'shop/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'shop/css/product.css' %}">
+    <link rel="stylesheet" href="{% static 'shop/css/account.css' %}">
+    <link rel="stylesheet" href="{% static 'shop/css/shopping.css' %}">
+    <link rel="stylesheet" href="{% static 'shop/css/search.css' %}">
+    <link rel="stylesheet" href="{% static 'shop/css/about.css' %}">
+    <link rel="stylesheet" href="{% static 'shop/css/category_detail.css' %}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+<body>
+    <!-- header section-->
+     <header class="main-header">
+        <!-- logo -->
+        <div class="logo">
+            <a href="{% url 'home' %}" class="logo-link">
+                <img src="{% static 'shop/images/logo.png' %}" alt="CarService logo" class="logo-img">
+                <span class="logo-text">Car<span>Service</span></span>
+            </a>
+        </div>
+        
+        <!-- navigation -->
+        <nav class="navigation">
+            <a href="/" class="active">Home</a>
+            <a href="{% url 'home' %}#categories">Categories</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <!-- searh -->
+        <form class="search-box"
+            action="{% url 'search_result' %}"
+        method="GET">
+
+        <span class="search-image">
+            <i data-lucide="image"></i>
+        </span>
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Хайсан бараагаа энд бичнэ үү ..."
+            required
+        >
+
+        <button type="submit">
+            <i data-lucide="search"></i>
+        </button>
+
+        </form>
+        <!-- user cart -->
+        <div class="header-actions">
+        {% if user.is_authenticated %}
+            <a href="{% url 'account' %}" class="user-icon" title="{{ user.username }}"><i data-lucide="user-round"></i></a>
+            <a href="{% url 'shopping' %}?tab=cart" class="cart-icon">
+                <i data-lucide="shopping-cart"></i>
+                {% if cart_count %}<span class="cart-count">{{ cart_count }}</span>{% endif %}
+            </a>
+        {% else %}
+            <a href="{% url 'login' %}" class="user-icon" title="Нэвтрэх"><i data-lucide="log-in"></i></a>
+        {% endif %}
+        </div>
+        
+     </header>
+     {% if messages %}
+     <div class="flash-wrap">
+        {% for message in messages %}
+        <div class="flash {{message.tags}}">{{message}}</div>
+        {% endfor %}
+     </div>
+     {% endif %}
+
+    {% block content %}
+    {% endblock %}
+     <!-- footer -->
+
+     <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h2>Car<span>Service</span></h2>
+                <p>
+                    Авто машины чанартай сэлбэг хэрэгсэл худалдаалах сайт
+                </p>
+            </div>
+            <div class="footer-links">
+                <h3>Холбоос</h3>
+                <a href="/">Home</a>
+                <a href="{% url 'home' %}#categories">Ангилал</a>
+                <a href="{% url 'about' %}">Бидний тухай</a>
+            </div>
+            <div class="footer-links">
+                <h3>Хэрэглэгчийн холоос</h3>
+                <a href="#">Миний хаяг</a>
+                <a href="#">Миний сагс</a>
+                <a href="#">Тээвэрлэлт</a>
+                <a href="#">Тусламж</a>
+            </div>
+            <div class="footer-contact" id="contact">
+                <h3>Холбоо барих</h3>
+                <p><i data-lucide="phone"></i> +976 0000 0000</p>
+                <p><i data-lucide="mail"></i> info@carservice.mn</p>
+                <p><i data-lucide="map-pin"></i> Ulaanbaatar, Mongolia</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CarService. Бүх сэлбэг бараа.</p>
+        </div>
+     </footer>
+
+    <script src="{% static 'shop/js/main.js' %}"></script>
+    <script>
+    lucide.createIcons();
+    </script>
+</body>
+</html>

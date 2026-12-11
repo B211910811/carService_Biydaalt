@@ -1,0 +1,74 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}Зургаар хайсан үр дүн | CarService{% endblock %}
+
+{% block content %}
+<section class="category-hero">
+    <h1>Зургаар хайсан үр дүн</h1>
+    <p>Таны оруулсан зурагтай төстэй сэлбэгүүд</p>
+</section>
+
+<section class="search-results-section">
+
+    <div class="ims-top">
+        <div class="ims-preview">
+            <img src="data:{{ content_type }};base64,{{ preview }}" alt="Таны оруулсан зураг">
+        </div>
+
+        <div class="ims-preds">
+            {% if not_found %}
+                <div class="ims-notfound">
+                    <h3>Олдсонгүй</h3>
+                    <p>Уучлаарай, таны оруулсан зурагтай тохирох сэлбэг олдсонгүй.
+                       Өөр өнцгөөс, тод гэрэлтэй, зөвхөн нэг сэлбэг харагдсан зураг оруулж үзнэ үү.</p>
+                    <a href="{% url 'home' %}" class="btn-primary">Нүүр хуудас руу буцах</a>
+                </div>
+            {% else %}
+                <h3>Таамаглал</h3>
+                {% for p in predictions %}
+                <div class="ims-row">
+                    <span>{{ p.label }}</span>
+                    <progress class="ims-bar" value="{{ p.percent }}" max="100"></progress>
+                    <strong>{{ p.percent }}%</strong>
+                </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+    {% if not not_found %}
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <a href="{% url 'product_detail' product.id %}" class="product-image">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                <span>Зураг байхгүй байна</span>
+                {% endif %}
+            </a>
+            <div class="product-info">
+                <span class="product-category">{{ product.category.name }}</span>
+                <h3><a href="{% url 'product_detail' product.id %}" class="product-link">{{ product.name }}</a></h3>
+                <div class="product-bottom">
+                    <strong>₮{{ product.price|floatformat:0 }}</strong>
+                    <form method="post" action="{% url 'add_to_cart' product.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <button type="submit" aria-label="Add {{ product.name }} to cart">
+                            <i data-lucide="shopping-cart"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="ims-empty">
+            Таны зураг <strong>{{ top_label }}</strong> төрлийн сэлбэгтэй төстэй байна,
+            гэвч манай дэлгүүрт энэ төрлийн бараа одоогоор байхгүй байна.
+        </p>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

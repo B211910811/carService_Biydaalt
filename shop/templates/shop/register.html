@@ -1,0 +1,26 @@
+{% extends 'shop/base.html' %}
+{% block title %}Бүртгүүлэх{% endblock %}
+
+{% block content %}
+<section class="account">
+    <div class="account-container">
+        <form class="account-information" method="post" novalidate>
+            {% csrf_token %}
+            <h1>Sign-Up</h1>
+
+            {% for field in form %}
+            <div>
+                <h3>{{ field.label }}:</h3>
+                {{ field }}
+            </div>
+            {% endfor %}
+
+            <button type="submit">Register</button>
+        </form>
+
+        <div class="account-register">
+            <a href="{% url 'login' %}">Бүртгэлтэй юу? Нэвтрэх</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

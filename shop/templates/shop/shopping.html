@@ -1,0 +1,120 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}Сагс & Дуртай бараа{% endblock %}
+
+{% block content %}
+<section class="shopping-container">
+    <div class="shop-containar">
+
+        <div class="shop-tabs">
+            <a href="{% url 'shopping' %}?tab=cart"
+               class="shop-tab {% if active_tab == 'cart' %}active{% endif %}">
+                <i data-lucide="shopping-cart"></i> Миний сагс ({{ cart_items|length }})
+            </a>
+            <a href="{% url 'shopping' %}?tab=wishlist"
+               class="shop-tab {% if active_tab == 'wishlist' %}active{% endif %}">
+                <i data-lucide="heart"></i> Сонирхсон бараа ({{ wishlist_items|length }})
+            </a>
+        </div>
+
+        {% if active_tab == 'cart' %}
+            <!-- ===== САГС -->
+            {% for item in cart_items %}
+            <div class="shop-detail">
+                <div class="shop-detail-left">
+                    <a href="{% url 'product_detail' item.product.id %}">
+                        {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                        {% else %}
+                        <img src="{% static 'shop/images/logo.png' %}" alt="">
+                        {% endif %}
+                    </a>
+                </div>
+                <div class="shop-detail-mid">
+                    <h3>{{ item.product.name }}</h3>
+                    <p>{{ item.product.category.name }}</p>
+                    <div class="cart-qty">
+                        <form method="post" action="{% url 'update_cart_item' item.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <input type="hidden" name="action" value="dec">
+                            <button type="submit" aria-label="Хасах">−</button>
+                        </form>
+                        <span>{{ item.quantity }}</span>
+                        <form method="post" action="{% url 'update_cart_item' item.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <input type="hidden" name="action" value="inc">
+                            <button type="submit" aria-label="Нэмэх">+</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="shop-detail-right">
+                    <h1>{{ item.subtotal|floatformat:0 }}₮</h1>
+                    <small>{{ item.product.price|floatformat:0 }}₮ × {{ item.quantity }}</small>
+                    <div class="item-actions">
+                        <form method="post" action="{% url 'remove_cart_item' item.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button type="submit" class="item-remove" aria-label="Сагснаас хасах">
+                                <i data-lucide="trash-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="shop-empty">Сагс хоосон байна. <a href="{% url 'home' %}">Дэлгүүр хэсэх →</a></p>
+            {% endfor %}
+
+            {% if cart_items %}
+            <div class="shop-pay">
+                <h1>Нийт: {{ total|floatformat:0 }}₮</h1>
+            </div>
+            {% endif %}
+
+        {% else %}
+            <!-- ===== СОНИРХСОН БАРАА ===== -->
+            {% for item in wishlist_items %}
+            <div class="shop-detail">
+                <div class="shop-detail-left">
+                    <a href="{% url 'product_detail' item.product.id %}">
+                        {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                        {% else %}
+                        <img src="{% static 'shop/images/logo.png' %}" alt="">
+                        {% endif %}
+                    </a>
+                </div>
+                <div class="shop-detail-mid">
+                    <h3>{{ item.product.name }}</h3>
+                    <p>{{ item.product.category.name }}</p>
+                </div>
+                <div class="shop-detail-right">
+                    <h1>{{ item.product.price|floatformat:0 }}₮</h1>
+                    <div class="item-actions">
+                        <form method="post" action="{% url 'add_to_cart' item.product.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button type="submit" class="item-add" aria-label="Сагсанд нэмэх">
+                                <i data-lucide="shopping-cart"></i>
+                            </button>
+                        </form>
+                        <form method="post" action="{% url 'toggle_wishlist' item.product.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button type="submit" class="item-remove" aria-label="Хасах">
+                                <i data-lucide="trash-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="shop-empty">Сонирхсон бараа алга байна. <a href="{% url 'home' %}">Дэлгүүр хэсэх →</a></p>
+            {% endfor %}
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

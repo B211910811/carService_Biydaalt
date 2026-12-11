@@ -1,0 +1,110 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block content %}
+<!-- herosection -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-label">Авто сэлбэгийн дэлгүүр</span>
+        <h1>Find the Right <span>Car Parts</span> Easily</h1>
+        <p>
+            Өндөр чанар. Өргөн сонголт. Боломжит үнэ.
+        </p>
+        <div class="hero-buttons">
+            <a href="{% url 'shopping' %}?tab=cart" class="btn-primary">Shop Now</a>
+            <a href="#products-section" class="btn-secondary">Learn More</a>
+        </div>
+    </div>
+</section>
+<!-- image-search -->
+<section class="image-search">
+    <div class="image-search-icon">
+        <i data-lucide="camera"></i>
+    </div>
+    <div class="image-search-content">
+        <h3>Search by Image</h3>
+        <p>Тохирох машины эд ангийг олохын тулд зураг оруулна уу</p>
+    </div>
+    <form method="post" action="{% url 'image_search' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="image" id="imageInput" accept="image/*" hidden>
+        <label for="imageInput" class="upload-btn"><i data-lucide="upload"></i>Upload Image</label>
+    </form>
+</section>
+<!-- category -->
+<section class="categories-section" id="categories">
+    <div class="section-heading">
+        <div>
+            <span class="section-label">OUR CATEGORIES</span>
+            <h2>Shop by Category</h2>
+            <p>Тээврийн хэрэгсэлдээ тохирох эд ангиудыг олоорой</p>
+        </div>
+        <button type="button" class="view-all" id="toggleCategories">View All</button>
+    </div>
+    <div class="category-grid">
+        <!-- <a href="#" class="category-card"><i data-lucide="settings"></i><h3>Engine Parts</h3></a>
+        <a href="#" class="category-card"><i data-lucide="disc-3"></i><h3>Brake System</h3></a>
+        <a href="#" class="category-card"><i data-lucide="car-front"></i><h3>Suspension</h3></a>
+        <a href="#" class="category-card"><i data-lucide="filter"></i><h3>Filters</h3></a>
+        <a href="#" class="category-card"><i data-lucide="zap"></i><h3>Electrical Parts</h3></a>
+        <a href="#" class="category-card"><i data-lucide="thermometer"></i><h3>Cooling System</h3></a>
+        <a href="#" class="category-card"><i data-lucide="car"></i><h3>Body Parts</h3></a>
+        <a href="#" class="category-card"><i data-lucide="boxes"></i><h3>Others</h3></a> -->
+        {% for category in categories %}
+        <a href="{% url 'category_detail' category.id %}" class="category-card">
+            <i data-lucide="settings"></i>
+            <h3>{{category.name}}</h3>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+<!-- featured product -->
+ <section class="products-section" id="products-section">
+    <div class="section-heading">
+        <div>
+            <span class="section-label">OUR PRODUCTS</span>
+            <h2>Featured Products</h2>
+            <p>Манай бүтээгдэхүүнийг сонирхоорой</p>
+        </div>
+        <button type="button" class="view-all" id="toggleCategories">View All</button>
+    </div>
+    <div class="product-grid">
+        {% for product in products %}
+
+        <div class="product-card">
+            <a href="{% url 'product_detail' product.id %}" class="product-image">
+                {% if product.image %}
+                <img src="{{product.image.url}}" alt="{{product.name}}">
+                {% else %}
+                <span>Зураг байхгүй байна</span>
+                {% endif %}
+            </a>
+            <div class="product-info">
+                <span class="product-category"> {{product.category.name}} </span>
+                <h3><a href="{% url 'product_detail' product.id %}" class="product-link">{{product.name}}</a></h3>
+                <div class="product-bottom">
+                    <strong>{{product.price|floatformat:0}}₮</strong>
+                    <form action="{% url 'add_to_cart' product.id %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{request.get_full_path}}">
+                        <button type="submit" aria-label="Add {{product.name}} to cart">
+                            <i data-lucide="shopping-cart"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        {% empty %}
+        <p>Odoogoor Buteegdehuun baohgui baina</p>
+        {% endfor %}
+        
+        
+        
+        
+        
+        
+        
+    </div>
+ </section>
+  
+{% endblock %}
