@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,12 +21,27 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-g9t2v$6$qmsmw=*#=$*s#7z5(f#s)@#xq^uh3n1ni9x@ggv0(s'
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-insecure-g9t2v$6$qmsmw=*#=$*s#7z5(f#s)@#xq^uh3n1ni9x@ggv0(s'
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+ON_RENDER = 'RENDER' in os.environ      # Render энэ хувьсагчийг өөрөө өгдөг
+DEBUG = not ON_RENDER
 
-ALLOWED_HOSTS = []
+# Өөрийн компьютер, мөн түр зуурын Cloudflare холбоос
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.trycloudflare.com']
+CSRF_TRUSTED_ORIGINS = ['https://*.trycloudflare.com']
+
+if ON_RENDER:
+    HOST = os.environ['RENDER_EXTERNAL_HOSTNAME']
+    ALLOWED_HOSTS = [HOST]
+    CSRF_TRUSTED_ORIGINS = [f'https://{HOST}']
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    os.environ.setdefault('HF_HOME', str(BASE_DIR / '.hf'))     # OpenCLIP жингийн хавтас
 
 
 # Application definition
@@ -43,6 +59,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -118,6 +135,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'account'
