@@ -207,7 +207,7 @@ def image_search(request):
 
     data = upload.read()
     try:
-        predictions, top_score = ml_search.search(data)
+        predictions, top_score, query_vector = ml_search.search(data)
     except ImportError:
         messages.error(request, 'Зургаар хайх сангууд (torch, open_clip, faiss) суугаагүй байна.')
         return redirect('home')
@@ -220,7 +220,9 @@ def image_search(request):
     print(f"[image-search] top_score={top_score} top={predictions[0]['name']} {predictions[0]['percent']}%")
 
     not_found = top_score < ml_search.MIN_SIMILARITY
-    products = [] if not_found else ml_search.products_for(predictions)
+    products = [] if not_found else ml_search.similar_products(predictions, query_vector)
+    for p in products:
+        print(f"    {p.similarity:.3f}  {p.part_type}  {p.name}")
 
     return render(request, 'shop/image_results.html', {
         'preview': base64.b64encode(data).decode(),

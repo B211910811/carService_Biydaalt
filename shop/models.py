@@ -23,7 +23,10 @@ class Product(models.Model):
         null=True
     )
     created_at = models.DateTimeField(auto_now_add=True)
-
+     # --- зургаар хайх ---
+    part_type = models.CharField('AI type', max_length=50, blank=True, db_index=True)
+    clip_vector = models.BinaryField(null=True, editable=False)
+    vector_image = models.CharField(max_length=255, blank=True, editable=False)
     def __str__(self):
         return self.name
 

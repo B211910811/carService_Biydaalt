@@ -30,6 +30,20 @@
         <label for="imageInput" class="upload-btn"><i data-lucide="upload"></i>Upload Image</label>
     </form>
 </section>
+<!-- зураг тайрах цонх -->
+<link rel="stylesheet" href="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.css">
+<script src="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.js"></script>
+<div class="crop-modal" id="cropModal" hidden>
+    <div class="crop-box" role="dialog" aria-modal="true" aria-label="Зураг тайрах">
+        <h3>Сэлбэгээ хүрээнд багтаана уу</h3>
+        <p>Гар, шал болон бусад эд анги аль болох бага орвол илүү зөв олно.</p>
+        <div class="crop-area"><img id="cropImage" alt=""></div>
+        <div class="crop-actions">
+            <button type="button" id="cropCancel" class="btn-secondary">Болих</button>
+            <button type="button" id="cropSearch" class="btn-primary">Хайх</button>
+        </div>
+    </div>
+</div>
 <!-- category -->
 <section class="categories-section" id="categories">
     <div class="section-heading">

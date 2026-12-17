@@ -73,7 +73,56 @@ if (categoryButton && categoryGrid) {
 (function () {
     const input = document.getElementById("imageInput");
     if (!input) return;
+    const modal = document.getElementById("cropModal");
+    const image = document.getElementById("cropImage");
+    const searchBtn = document.getElementById("cropSearch");
+    let cropper = null;
+    let url = "";
+
+    function close() {
+        if (cropper) { cropper.destroy(); cropper = null; }
+        modal.hidden = true;
+        URL.revokeObjectURL(url);
+    }
+
     input.addEventListener("change", function () {
-        if (input.files.length) input.form.submit();
+        if (!input.files.length) return;
+        if (!modal || !window.Cropper) { input.form.submit(); return; }
+
+        url = URL.createObjectURL(input.files[0]);
+        image.onload = function () {
+            image.onload = null;
+            modal.hidden = false;
+            cropper = new Cropper(image, { aspectRatio: 1, viewMode: 1, autoCropArea: 0.9 });
+        };
+        image.onerror = function () { input.form.submit(); };
+        image.src = url;
+    });
+
+    if (!modal) return;
+
+    document.getElementById("cropCancel").addEventListener("click", function () {
+        close();
+        input.value = "";
+    });
+
+    searchBtn.addEventListener("click", function () {
+        if (!cropper) return;
+        searchBtn.disabled = true;
+        searchBtn.textContent = "Хайж байна...";
+        cropper.getCroppedCanvas({ maxWidth: 1024, maxHeight: 1024, fillColor: "#fff" }).toBlob(function (blob) {
+            const files = new DataTransfer();
+            files.items.add(new File([blob], "crop.jpg", { type: "image/jpeg" }));
+            input.files = files.files;
+            input.form.submit();
+        }, "image/jpeg", 0.92);
+    });
+
+    window.addEventListener("pageshow", function (e) {
+        if (!e.persisted) return;
+        close();
+        input.value = "";
+        searchBtn.disabled = false;
+        searchBtn.textContent = "Хайх";
     });
 })();
